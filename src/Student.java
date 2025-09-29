@@ -44,13 +44,16 @@ public class Student {
     class GradeBook {
         // TODO: Add private fields for the GradeBook class
         // TODO: private double[] grades;  // Array to store up to 5 grades
+        private double[] grades;
         // TODO: private int gradeCount;   // Track how many grades have been added
+        private int gradeCount;
 
         // TODO: Create constructor for GradeBook
         // TODO: Initialize grades array with size 5
         // TODO: Set gradeCount to 0
         public GradeBook() {
-            // TODO: Implement GradeBook constructor
+            grades = new double[5];
+            gradeCount = 0;
 
         }
 
