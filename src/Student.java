@@ -63,7 +63,12 @@ public class Student {
         // TODO: If full: print "GradeBook is full! Cannot add more grades."
         public void addGrade(double grade) {
             // TODO: Implement addGrade method
-            if (grade < 5);
+            if (gradeCount < 5){
+                grades[gradeCount] = grade;
+                gradeCount++;
+            }else{
+                System.out.println("GradeBook is full! Cannot add more grades.");
+            }
 
 
         }
@@ -77,7 +82,11 @@ public class Student {
             // TODO: Implement calculateGPA method
             // TODO: Remember: you can directly access and modify the outer class GPA field!
             // TODO: Use: Student.this.GPA = calculatedAverage;
-            Student.this.GPA = calculatedAverage;
+            double sum = 0;
+            for (int i = 0; i < grades.length; i++) {
+                sum += grades[i];
+            }
+            GPA = sum / gradeCount;
 
         }
 
@@ -90,6 +99,10 @@ public class Student {
             // TODO: Implement displayGrades method
             // TODO: Remember: you can access outer class private fields directly!
             // TODO: Use: Student.this.name to access the outer class name field
+            System.out.println("Grades for student " + name);
+            for (int i = 0; i < gradeCount; i++) {
+                System.out.println(grades[i]);
+            }
 
         }
     }
